@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- CSP: tarayıcıya "yalnız bu kaynaklara izin ver" listesi. Sayfaya bir şekilde
+       yabancı kod sızsa bile başka bir siteden script yükleyemez, veriyi başka yere gönderemez.
+       Kapak görselleri Open Library'den gelir ve archive.org'a yönlenir. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://covers.openlibrary.org https://archive.org https://*.archive.org; connect-src 'self' http://localhost:8000 http://127.0.0.1:8000; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <title>Knowledge Shop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="offline-banner" class="banner" role="status" hidden></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="home-link">Knowledge Shop <span>• kitapçı</span></a>
+    <input id="search" type="search" placeholder="Kitap ya da yazar ara…" autocomplete="off" />
+    <button id="orders-btn" class="ghost">Siparişlerim</button>
+    <button id="cart-btn" class="primary">Sepet <span id="cart-count" class="pill">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Bir sonraki kitabın burada.</h1>
+      <p>Bilimden edebiyata, yazılımdan felsefeye seçilmiş kitaplar.</p>
+    </section>
+
+    <div id="products" class="grid" aria-live="polite"></div>
+    <p id="empty-products" class="muted center" hidden>Aramana uyan kitap yok.</p>
+  </main>
+
+  <!-- Ürün detayı -->
+  <dialog id="product-dialog">
+    <button class="close" data-close>×</button>
+    <div id="product-detail"></div>
+  </dialog>
+
+  <!-- Sepet çekmecesi -->
+  <aside id="cart-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Sepetin</h2>
+      <button class="close" id="cart-close">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Toplam</span><strong id="cart-total">0,00 ₺</strong></div>
+      <form id="checkout-form">
+        <input name="customer_name" placeholder="Ad soyad" required />
+        <textarea name="address" placeholder="Teslimat adresi" rows="2" required></textarea>
+        <input name="note" placeholder="Not (isteğe bağlı)" />
+        <button class="primary wide" type="submit">Satın al</button>
+        <p class="muted small">Bu bir kulüp projesidir: ödeme alınmaz, sipariş yalnızca kaydedilir.</p>
+      </form>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <!-- Siparişler -->
+  <dialog id="orders-dialog">
+    <button class="close" data-close>×</button>
+    <h2>Siparişlerim</h2>
+    <div id="orders-list"></div>
+  </dialog>
+
+  <!-- Sipariş tamamlandı -->
+  <dialog id="success-dialog">
+    <button class="close" data-close>×</button>
+    <div id="success-body"></div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

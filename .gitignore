@@ -1,0 +1,26 @@
+# --- Gizli değerler: ASLA GitHub'a gitmez ---
+.env
+.env.*
+!.env.example
+
+# --- Veritabanı dosyaları (gerçek sipariş/kişi bilgisi içerir) ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Python'un ürettiği gereksiz dosyalar ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Editör/sistem ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- SQLite yan dosyaları ---
+*.db-journal
+*.db-wal
+*.db-shm
