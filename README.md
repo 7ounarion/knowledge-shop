@@ -1,21 +1,3 @@
-# Knowledge Shop
-
-Kulüp projesi: kitap satan, **ödeme almayan** bir e-ticaret sitesi. Sepete ekleme, adet değiştirme,
-sipariş verme ve siparişleri görme çalışır. Backend Python (FastAPI) ile yazıldı, veriler SQLite
-veritabanında kalıcı tutulur.
-
-```
-KulupEticaret/
-├─ .gitignore            ← GitHub'a GİTMEYECEK dosyaların listesi (.env, veritabanı…)
-├─ frontend/             ← site (HTML + CSS + JavaScript)
-│  ├─ index.html, style.css, app.js
-│  └─ api.js             ← frontend'in backend'e istek attığı yer
-├─ backend/
-│  ├─ main.py            ← bütün backend kodu (FastAPI + SQLite)
-│  ├─ requirements.txt   ← gereken Python paketleri
-│  ├─ requirements-lock.txt ← bütün alt paketlerin tam sürümleri (birebir aynı kurulum için)
-│  └─ .env.example       ← gizli ayarların şablonu (gerçek değerler .env'de, GitHub'a gitmez)
-```
 
 ## Kurulum ve çalıştırma
 
